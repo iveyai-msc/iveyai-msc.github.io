@@ -26,137 +26,184 @@
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500;700&family=Space+Grotesk:wght@700&display=swap" rel="stylesheet">
 <style>
 :root{
-  --bg:#F3F4EF; --surface:#FFFFFF; --line:#DCE1DA; --text:#10201B; --muted:#36433D;
-  --line-strong:#C5CCC4; --accent:#0B4A3A; --accent-hover:#10201B; --lime:#C8F169; --lime-hover:#B5E04F;
-  --on-accent:#FFFFFF; --on-accent-muted:#E4EEE9; --nav-bg:rgba(243,244,239,.9);
+  --bg:#F3F4EF; --surface:#FFFFFF; --line:#DCE1DA; --line-strong:#C5CCC4;
+  --text:#10201B; --muted:#36433D; --accent:#0B4A3A; --deep:#082E25; --lime:#C8F169;
+  --on-dark:#FFFFFF; --on-dark-muted:#BFD3C9; --nav-bg:rgba(243,244,239,.9);
   --mono:'JetBrains Mono',ui-monospace,monospace; --display:'Space Grotesk',system-ui,sans-serif; --body:Inter,system-ui,sans-serif;
+  --ease:cubic-bezier(.2,.7,.2,1);
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 body{margin:0;background:var(--bg);color:var(--text);font-family:var(--body);font-size:18px;line-height:1.65;-webkit-font-smoothing:antialiased}
-a{color:var(--accent)} a:hover{color:var(--accent-hover)}
-.wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+a{color:var(--accent)}
+.wrap{max-width:1200px;margin:0 auto;padding:0 32px}
 :focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:4px}
-.skip{position:absolute;left:16px;top:-60px;z-index:20;background:var(--accent);color:var(--on-accent);padding:10px 16px;border-radius:8px;font-weight:600;text-decoration:none}
-.skip:focus{top:12px;color:var(--on-accent)}
-
-/* nav */
-nav{position:sticky;top:0;z-index:10;background:var(--nav-bg);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
-nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;height:64px}
-.brand{font-family:var(--mono);font-weight:700;color:var(--text);text-decoration:none;font-size:18px;display:flex;align-items:center;gap:6px}
-.brand .cur{display:inline-block;width:9px;height:18px;background:var(--accent);border-radius:1px}
-nav ul{list-style:none;display:flex;gap:24px;margin:0;padding:0}
-nav ul{align-items:center}
-nav ul a{color:var(--text);text-decoration:none;font-size:16px;font-weight:500;display:inline-flex;align-items:center;min-height:44px}
-nav ul a:hover{color:var(--text)}
-nav ul a:not(.nav-cta){position:relative}
-nav ul a:not(.nav-cta)::after{content:"";position:absolute;left:0;right:0;bottom:10px;height:2px;background:var(--accent);transform:scaleX(0);transform-origin:left;transition:transform .22s cubic-bezier(.2,.7,.2,1)}
-nav ul a:not(.nav-cta):hover::after,nav ul a:not(.nav-cta):focus-visible::after{transform:scaleX(1)}
-.brand:hover .cur{animation:blink 1.1s steps(1) infinite}
-@media (prefers-reduced-motion:reduce){nav ul a:not(.nav-cta)::after{transition:none}.brand:hover .cur{animation:none}}
-@media (max-width:640px){nav ul{gap:16px} nav ul li.hide-sm{display:none}}
-
-/* hero */
-.hero{padding:112px 0 96px;border-bottom:1px solid var(--line)}
-.prompt{font-family:var(--mono);color:var(--accent);font-weight:500;font-size:16px;letter-spacing:.05em;margin:0 0 20px}
-.hero h1{font-family:var(--mono);font-weight:700;font-size:clamp(96px,25vw,360px);line-height:.9;margin:0;letter-spacing:-.02em;display:flex;align-items:flex-end;gap:.08em}
-.hero h1 .cur{display:inline-block;width:.24em;height:.72em;background:var(--accent);border-radius:.03em;margin-bottom:.06em;animation:blink 1.1s steps(1) infinite}
-@keyframes blink{50%{opacity:0}}
-@media (prefers-reduced-motion:reduce){.hero h1 .cur{animation:none}}
-.hero p.lede{font-size:clamp(20px,2.4vw,26px);line-height:1.45;max-width:720px;margin:36px 0 40px;color:var(--text)}
-.cta{display:flex;flex-wrap:wrap;gap:12px}
-.btn{display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:0 22px;border-radius:10px;font-weight:600;font-size:16px;text-decoration:none;border:1px solid transparent}
-.btn{transition:background-color .18s ease-out,border-color .18s ease-out,color .18s ease-out,transform .12s ease-out}
-.btn:hover{transform:translateY(-2px);box-shadow:0 6px 16px -8px rgba(11,74,58,.55)}
-.btn:active{transform:translateY(1px) scale(.985);box-shadow:none}
-.btn{transition:background-color .18s ease-out,border-color .18s ease-out,color .18s ease-out,transform .18s cubic-bezier(.2,.7,.2,1),box-shadow .18s ease-out}
-.form-embed iframe:focus-visible,.embed-fallback a:focus-visible{outline:2px solid var(--accent);outline-offset:4px;border-radius:6px}
-.embed-fallback a{display:inline-block;padding-block:4px;text-underline-offset:3px}
-.embed-fallback a:hover{text-decoration-thickness:2px}
-nav ul a,.nav-cta,footer a,.banner{transition:color .18s ease-out,background-color .18s ease-out}
-@media (prefers-reduced-motion:reduce){.btn,nav ul a,.nav-cta,footer a,.banner{transition:none}.btn:active,.btn:hover{transform:none}}
-.btn-primary{background:var(--accent);color:var(--on-accent)} .btn-primary:hover{background:var(--lime);color:var(--text)}
-.btn-ghost{border-color:var(--line-strong);color:var(--text);background:var(--surface)} .btn-ghost:hover{border-color:var(--text);color:var(--text)}
-
+.dark :focus-visible{outline-color:var(--lime)}
 .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
-@media (min-width:821px){.signup>div:first-child{position:sticky;top:96px}}
-/* sections */
-section{padding:96px 0;border-bottom:1px solid var(--line)}
-section.last{border-bottom:0}
-.eyebrow{font-family:var(--mono);color:var(--accent);font-weight:700;font-size:15px;letter-spacing:.06em;text-transform:uppercase;margin:0 0 12px}
-h2{font-family:var(--display);font-size:clamp(32px,4.4vw,48px);line-height:1.1;letter-spacing:-.02em;margin:0 0 20px}
-.intro{max-width:680px;color:var(--muted);margin:0 0 48px;font-size:20px;line-height:1.55}
-.intro.intro-tight{margin-bottom:0}
-.grid{display:grid;gap:20px;grid-template-columns:repeat(3,minmax(0,1fr))}
-.grid-2{grid-template-columns:repeat(2,minmax(0,1fr));margin-bottom:20px}
-@media (max-width:760px){.grid,.grid-2{grid-template-columns:1fr}}
-.card{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:32px}
-.card h3{font-family:var(--display);font-size:24px;line-height:1.2;margin:18px 0 10px}
-.card p{margin:0;color:var(--muted);font-size:17px;line-height:1.6}
-.tag{font-family:var(--mono);font-size:15px;font-weight:700;color:var(--accent)}
-.icon{width:40px;height:40px;border-radius:10px;background:var(--accent);display:flex;align-items:center;justify-content:center}
-.icon svg{width:22px;height:22px;stroke:var(--lime);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.skip{position:absolute;left:16px;top:-60px;z-index:30;background:var(--accent);color:#fff;padding:10px 16px;border-radius:8px;font-weight:600;text-decoration:none}
+.skip:focus{top:12px}
+.mono{font-family:var(--mono)}
+.cmd{font-family:var(--mono);font-weight:700;font-size:15px;letter-spacing:.02em;color:var(--accent);margin:0 0 18px;display:flex;gap:10px;align-items:center}
+.cmd::before{content:">";color:var(--accent)}
+.dark .cmd,.dark .cmd::before{color:var(--lime)}
+.cur{display:inline-block;background:var(--accent);animation:blink 1.1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+h2{font-family:var(--display);font-weight:700;font-size:clamp(36px,5.2vw,64px);line-height:1.02;letter-spacing:-.03em;margin:0 0 22px;text-wrap:balance}
 
-/* partner */
-.partner{background:var(--accent);color:var(--on-accent);border-radius:24px;padding:56px;display:grid;grid-template-columns:1.2fr 1fr;gap:40px;align-items:center}
-.partner h2{margin-bottom:12px}
-.partner-cta{margin-top:28px}
-.partner .eyebrow{color:var(--lime)}
-.partner p{color:var(--on-accent-muted);margin:0;font-size:19px;line-height:1.55}
-.partner .btn-primary{background:var(--bg);color:var(--text)} .partner .btn-primary:hover{background:var(--lime);color:var(--text)}
-.partner ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:14px}
-.partner li{display:flex;gap:12px;align-items:flex-start;font-weight:500;font-size:19px;line-height:1.45}
-.partner li::before{content:">";font-family:var(--mono);color:var(--lime);font-weight:700}
-.partner :focus-visible{outline-color:var(--lime)}
-@media (max-width:820px){.partner{grid-template-columns:1fr;padding:36px 24px}}
+/* streamed text */
+.tok{transition:opacity .35s var(--ease),filter .35s var(--ease)}
+.pre .tok{opacity:0;filter:blur(6px)}
 
-/* signup */
-.form-embed{padding:24px 28px 16px}
-.form-embed iframe{display:block;width:100%;border:0;min-height:600px}
-.embed-fallback{margin:8px 0 0;font-size:15px;color:var(--muted)}
-@media (max-width:480px){.form-embed{padding:16px 16px 12px}}
-.signup{display:grid;grid-template-columns:1fr 1.1fr;gap:56px;align-items:start}
-.signup .perks{list-style:none;margin:28px 0 0;padding:0;display:flex;flex-direction:column;gap:12px}
-.signup .perks li{display:flex;gap:12px;font-weight:500;font-size:18px}
-.signup .perks li::before{content:">";font-family:var(--mono);color:var(--accent);font-weight:700}
-.nav-cta{background:var(--accent);color:var(--on-accent)!important;padding:0 16px;border-radius:8px;min-height:40px!important}
-.nav-cta:hover{background:var(--lime);color:var(--text)!important}
+/* banner */
 .banner{display:block;background:var(--lime);color:var(--text);font-size:16px;text-decoration:none;overflow:hidden;white-space:nowrap}
 .banner:focus-visible{outline-offset:-3px;border-radius:0}
-.banner:hover{color:var(--text)}
 .marquee{display:flex;width:max-content;animation:marquee 32s linear infinite}
-.banner:hover .marquee,.banner:focus-visible .marquee,.banner:active .marquee{animation-play-state:paused}
+.banner:hover .marquee,.banner:focus-visible .marquee{animation-play-state:paused}
 .marquee-group{display:flex;align-items:center;flex-shrink:0}
-.m-item{display:inline-flex;align-items:center;gap:10px;height:46px;padding:0 22px}
+.m-item{display:inline-flex;align-items:center;gap:10px;height:44px;padding:0 22px}
 .m-item b{font-family:var(--mono);font-weight:700;font-size:14px;letter-spacing:.06em;text-transform:uppercase}
 .m-item u{font-weight:600;text-underline-offset:3px}
 .m-sep{font-family:var(--mono);font-weight:700;color:var(--accent)}
-@keyframes marquee{from{transform:translateX(0)}to{transform:translateX(-50%)}}
-@media (prefers-reduced-motion:reduce){.marquee{animation:none}}
-@media (max-width:820px){.signup{grid-template-columns:1fr;gap:32px}}
+@keyframes marquee{to{transform:translateX(-50%)}}
 
-/* mobile polish */
+/* nav */
+nav{position:sticky;top:0;z-index:20;background:var(--nav-bg);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;height:64px}
+.brand{font-family:var(--mono);font-weight:700;color:var(--text);text-decoration:none;font-size:18px;display:flex;align-items:center;gap:6px}
+.brand .cur{width:9px;height:18px;animation:none}
+.brand:hover .cur{animation:blink 1.1s steps(1) infinite}
+nav ul{list-style:none;display:flex;align-items:center;gap:26px;margin:0;padding:0}
+nav ul a{color:var(--text);text-decoration:none;font-size:16px;font-weight:500;display:inline-flex;align-items:center;min-height:44px;position:relative}
+nav ul a:not(.nav-cta)::before{content:">";font-family:var(--mono);font-weight:700;color:var(--accent);position:absolute;left:-14px;opacity:0;transform:translateX(-4px);transition:opacity .2s var(--ease),transform .2s var(--ease)}
+nav ul a:not(.nav-cta):hover::before,nav ul a:not(.nav-cta):focus-visible::before{opacity:1;transform:none}
+.nav-cta{background:var(--accent);color:#fff!important;padding:0 18px;border-radius:8px;min-height:40px!important;transition:background-color .2s,color .2s,transform .2s var(--ease)}
+.nav-cta:hover{background:var(--lime);color:var(--text)!important;transform:translateY(-1px)}
+
+/* buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:50px;padding:0 24px;border-radius:10px;font-weight:600;font-size:16px;text-decoration:none;border:1px solid transparent;cursor:pointer;font-family:var(--body);transition:background-color .2s,color .2s,border-color .2s,transform .2s var(--ease),box-shadow .2s}
+.btn .arr{font-family:var(--mono);transition:transform .2s var(--ease)}
+.btn:hover{transform:translateY(-2px);box-shadow:0 8px 20px -10px rgba(8,46,37,.6)}
+.btn:hover .arr{transform:translateX(3px)}
+.btn:active{transform:translateY(1px);box-shadow:none}
+.btn-lime{background:var(--lime);color:var(--text)} .btn-lime:hover{background:#fff}
+.btn-line{border-color:rgba(255,255,255,.35);color:#fff;background:transparent} .btn-line:hover{border-color:var(--lime);color:var(--lime)}
+.btn-ink{background:var(--accent);color:#fff} .btn-ink:hover{background:var(--lime);color:var(--text)}
+
+/* hero */
+.hero{padding:72px 0 88px;border-bottom:1px solid var(--line)}
+.hero .wrap{display:grid;grid-template-columns:1fr minmax(0,560px);gap:56px;align-items:center}
+@media (min-width:1001px){.log{height:330px;max-height:none}}
+.hero-id .cmd{margin-bottom:10px}
+.hero h1{font-family:var(--mono);font-weight:700;font-size:clamp(104px,19vw,290px);line-height:.86;letter-spacing:-.04em;margin:0;display:flex;align-items:flex-end;gap:.06em}
+.hero h1 .cur{width:.26em;height:.74em;border-radius:.03em;margin-bottom:.04em}
+.hero-sub{font-family:var(--display);font-weight:700;font-size:clamp(22px,2.4vw,30px);line-height:1.15;letter-spacing:-.02em;margin:26px 0 0;max-width:15ch}
+
+/* session panel */
+.session{background:var(--deep);color:var(--on-dark);border-radius:18px;box-shadow:0 30px 60px -30px rgba(8,46,37,.55);overflow:hidden}
+.session-bar{display:flex;justify-content:space-between;align-items:center;padding:14px 20px;border-bottom:1px solid rgba(255,255,255,.1);font-family:var(--mono);font-size:13px;color:var(--on-dark-muted)}
+.session-bar .live{display:inline-flex;align-items:center;gap:8px}
+.session-bar .live::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--lime);box-shadow:0 0 0 4px rgba(200,241,105,.18)}
+.log{padding:22px 24px 6px;max-height:440px;overflow-y:auto;scroll-behavior:smooth}
+.turn{margin:0 0 20px}
+.q{font-family:var(--mono);font-weight:700;font-size:15px;color:var(--lime);margin:0 0 8px}
+.q::before{content:"> "}
+.a{font-size:clamp(18px,1.5vw,21px);line-height:1.5;margin:0;color:#fff}
+.a-link{display:inline-flex;align-items:center;gap:8px;margin-top:10px;font-family:var(--mono);font-weight:700;font-size:14px;color:var(--lime);text-decoration:none;min-height:32px}
+.a-link:hover{text-decoration:underline;text-underline-offset:4px}
+.a-cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.ask{border-top:1px solid rgba(255,255,255,.1);padding:14px 16px 16px}
+.ask-row{display:flex;align-items:center;gap:10px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);border-radius:10px;padding:0 6px 0 14px;transition:border-color .2s}
+.ask-row:focus-within{border-color:var(--lime)}
+.ask-row span{font-family:var(--mono);font-weight:700;color:var(--lime)}
+.ask input{flex:1;min-width:0;background:transparent;border:0;color:#fff;font-family:var(--mono);font-size:16px;height:46px}
+.ask input::placeholder{color:#9DB8AC}
+.ask input:focus{outline:none}
+.ask button[type=submit]{background:var(--lime);color:var(--text);border:0;border-radius:7px;height:36px;padding:0 14px;font-family:var(--mono);font-weight:700;font-size:14px;cursor:pointer;transition:background-color .2s,transform .2s var(--ease)}
+.ask button[type=submit]:hover{background:#fff;transform:translateX(2px)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.chip{font-family:var(--mono);font-size:13px;font-weight:500;color:var(--on-dark-muted);background:transparent;border:1px solid rgba(255,255,255,.18);border-radius:999px;padding:0 12px;min-height:32px;cursor:pointer;transition:all .2s var(--ease)}
+.chip:hover{color:var(--text);background:var(--lime);border-color:var(--lime);transform:translateY(-1px)}
+
+/* what we do */
+section{padding:112px 0;border-bottom:1px solid var(--line)}
+.lead{max-width:640px;color:var(--muted);font-size:20px;line-height:1.55;margin:0}
+.ls{list-style:none;margin:56px 0 0;padding:0;border-top:1px solid var(--text)}
+.ls li{display:grid;grid-template-columns:220px 1fr minmax(0,420px);gap:32px;align-items:baseline;padding:34px 0;border-bottom:1px solid var(--line-strong);position:relative;isolation:isolate}
+.ls li::before{content:"";position:absolute;inset:0 -20px;background:var(--lime);transform:scaleX(0);transform-origin:left;transition:transform .45s var(--ease);z-index:-1;border-radius:8px}
+.ls li:hover::before{transform:scaleX(1)}
+.ls .dir{font-family:var(--mono);font-weight:700;font-size:15px;color:var(--accent)}
+.ls h3{font-family:var(--display);font-weight:700;font-size:clamp(28px,3.4vw,44px);line-height:1.05;letter-spacing:-.025em;margin:0}
+.ls p{margin:0;color:var(--muted);font-size:17px}
+
+/* goal */
+.goal{padding:120px 0}
+.goal blockquote{margin:0;font-family:var(--display);font-weight:700;font-size:clamp(32px,4.6vw,62px);line-height:1.08;letter-spacing:-.03em;max-width:20ch;text-wrap:balance}
+.mark{background:linear-gradient(var(--lime),var(--lime)) no-repeat 0 88%/0% 38%;transition:background-size .9s var(--ease)}
+.goal.in .mark{background-size:100% 38%}
+.goal.in .mark:nth-of-type(2){transition-delay:.25s}
+.goal.in .mark:nth-of-type(3){transition-delay:.5s}
+.goal figcaption{margin-top:28px;font-family:var(--mono);font-size:14px;color:var(--muted)}
+
+/* join */
+.signup{display:grid;grid-template-columns:1fr 1.1fr;gap:64px;align-items:start}
+@media (min-width:901px){.signup-copy{position:sticky;top:104px}}
+.out{list-style:none;margin:28px 0 0;padding:0;font-family:var(--mono);font-size:15px;display:flex;flex-direction:column;gap:12px}
+.out li{display:flex;gap:12px}
+.out li::before{content:"+";color:var(--accent);font-weight:700}
+.form-card{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:24px 28px 16px}
+.form-card iframe{display:block;width:100%;border:0;min-height:600px}
+.form-card iframe:focus-visible{outline:2px solid var(--accent);outline-offset:4px}
+.fallback{margin:8px 0 0;font-size:15px;color:var(--muted)}
+.fallback a{display:inline-block;padding-block:4px;text-underline-offset:3px}
+.fallback a:hover{text-decoration-thickness:2px}
+
+/* partner */
+#partner{border-bottom:0}
+.term{background:var(--deep);color:#fff;border-radius:24px;padding:64px;display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:start}
+.term h2{color:#fff}
+.term p{color:var(--on-dark-muted);margin:0 0 30px;font-size:19px;line-height:1.55}
+.flags{list-style:none;margin:6px 0 0;padding:0;border-top:1px solid rgba(255,255,255,.14)}
+.flags li{display:grid;grid-template-columns:150px 1fr;gap:18px;padding:18px 0;border-bottom:1px solid rgba(255,255,255,.14);font-size:18px;line-height:1.45}
+.flags code{font-family:var(--mono);font-weight:700;color:var(--lime);font-size:15px;padding-top:2px}
+
+footer{padding:40px 0 56px;color:var(--muted);font-size:16px}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px;align-items:center}
+footer a{display:inline-flex;align-items:center;min-height:44px;text-underline-offset:3px}
+
+@media (max-width:1000px){
+  .hero .wrap{grid-template-columns:1fr;gap:40px}
+  .ls li{grid-template-columns:1fr;gap:8px}
+  .term{grid-template-columns:1fr;padding:44px 32px}
+}
+@media (max-width:900px){.signup{grid-template-columns:1fr;gap:36px}}
 @media (max-width:640px){
   body{font-size:17px}
   .wrap{padding:0 16px}
   nav .wrap{height:56px}
-  .hero{padding:64px 0 64px}
-  .hero p.lede{margin:24px 0 28px}
-  .cta .btn{flex:1 1 100%;justify-content:center}
-  section{padding:64px 0}
-  .intro{margin-bottom:32px;font-size:18px}
-  .card{padding:24px}
-  .card p{font-size:16px}
-  .card h3{font-size:22px}
-  .partner p,.partner li{font-size:17px}
-  .partner{border-radius:18px}
-  footer .wrap{flex-direction:column;align-items:flex-start;gap:8px}
+  nav ul{gap:18px}
+  nav ul li.hide-sm{display:none}
+  .hero{padding:40px 0 56px}
+  .hero-sub{margin-top:18px}
+  .log{padding:18px 18px 4px;max-height:420px}
+  .a-cta .btn{flex:1 1 100%}
+  section{padding:72px 0}
+  .goal{padding:80px 0}
+  .lead{font-size:18px}
+  .ls{margin-top:36px}
+  .ls li{padding:24px 0}
+  .form-card{padding:16px 16px 12px}
+  .term{padding:36px 20px;border-radius:18px}
+  .flags li{grid-template-columns:1fr;gap:4px}
+  footer .wrap{flex-direction:column;align-items:flex-start;gap:4px}
 }
-
-footer{padding:48px 0 64px;color:var(--muted);font-size:16px}
-footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px;align-items:center}
-footer .brand{font-size:16px}
-footer a{display:inline-flex;align-items:center;min-height:44px}
+@media (prefers-reduced-motion:reduce){
+  .marquee,.cur,.brand:hover .cur{animation:none}
+  .tok,.mark,.ls li::before,.btn,.chip,nav ul a::before{transition:none}
+  .pre .tok{opacity:1;filter:none}
+  .mark{background-size:100% 38%}
+  .btn:hover,.chip:hover,.nav-cta:hover{transform:none}
+}
 </style>
 </head>
 <body>
@@ -164,8 +211,8 @@ footer a{display:inline-flex;align-items:center;min-height:44px}
 
 <a class="banner" href="#signup" aria-label="Join IAI Free for all Ivey MSc students. Sign up">
   <div class="marquee" aria-hidden="true">
-    <div class="marquee-group"><span class="m-item"><b>&gt; Join IAI</b> Free for all Ivey MSc students <u>Sign up &rarr;</u></span><span class="m-sep" aria-hidden="true">///</span><span class="m-item"><b>&gt; Join IAI</b> Free for all Ivey MSc students <u>Sign up &rarr;</u></span><span class="m-sep" aria-hidden="true">///</span><span class="m-item"><b>&gt; Join IAI</b> Free for all Ivey MSc students <u>Sign up &rarr;</u></span><span class="m-sep" aria-hidden="true">///</span><span class="m-item"><b>&gt; Join IAI</b> Free for all Ivey MSc students <u>Sign up &rarr;</u></span><span class="m-sep" aria-hidden="true">///</span></div>
-    <div class="marquee-group"><span class="m-item"><b>&gt; Join IAI</b> Free for all Ivey MSc students <u>Sign up &rarr;</u></span><span class="m-sep" aria-hidden="true">///</span><span class="m-item"><b>&gt; Join IAI</b> Free for all Ivey MSc students <u>Sign up &rarr;</u></span><span class="m-sep" aria-hidden="true">///</span><span class="m-item"><b>&gt; Join IAI</b> Free for all Ivey MSc students <u>Sign up &rarr;</u></span><span class="m-sep" aria-hidden="true">///</span><span class="m-item"><b>&gt; Join IAI</b> Free for all Ivey MSc students <u>Sign up &rarr;</u></span><span class="m-sep" aria-hidden="true">///</span></div>
+    <div class="marquee-group"><span class="m-item"><b>&gt; Join IAI</b> Free for all Ivey MSc students <u>Sign up &rarr;</u></span><span class="m-sep">///</span><span class="m-item"><b>&gt; Join IAI</b> Free for all Ivey MSc students <u>Sign up &rarr;</u></span><span class="m-sep">///</span><span class="m-item"><b>&gt; Join IAI</b> Free for all Ivey MSc students <u>Sign up &rarr;</u></span><span class="m-sep">///</span><span class="m-item"><b>&gt; Join IAI</b> Free for all Ivey MSc students <u>Sign up &rarr;</u></span><span class="m-sep">///</span></div>
+    <div class="marquee-group"><span class="m-item"><b>&gt; Join IAI</b> Free for all Ivey MSc students <u>Sign up &rarr;</u></span><span class="m-sep">///</span><span class="m-item"><b>&gt; Join IAI</b> Free for all Ivey MSc students <u>Sign up &rarr;</u></span><span class="m-sep">///</span><span class="m-item"><b>&gt; Join IAI</b> Free for all Ivey MSc students <u>Sign up &rarr;</u></span><span class="m-sep">///</span><span class="m-item"><b>&gt; Join IAI</b> Free for all Ivey MSc students <u>Sign up &rarr;</u></span><span class="m-sep">///</span></div>
   </div>
 </a>
 
@@ -183,12 +230,33 @@ footer a{display:inline-flex;align-items:center;min-height:44px}
 
 <header class="hero" id="top">
   <div class="wrap">
-    <p class="prompt">&gt; IVEY AI CLUB · MSc</p>
-    <h1>IAI<span class="sr-only"> · Ivey AI Club (MSc)</span><span class="cur" aria-hidden="true"></span></h1>
-    <p class="lede">AI is changing how analytics work gets done. IAI keeps Ivey MSc students current on the AI tools companies actually use, so we graduate ready to apply them and talk about them with confidence.</p>
-    <div class="cta">
-      <a class="btn btn-primary" href="#signup">Join the club</a>
-      <a class="btn btn-ghost" href="https://www.instagram.com/iveyai.msc/" rel="noopener">Follow @iveyai.msc</a>
+    <div class="hero-id">
+      <p class="cmd">IVEY AI CLUB · MSc</p>
+      <h1>IAI<span class="sr-only"> · Ivey AI Club (MSc)</span><span class="cur" aria-hidden="true"></span></h1>
+      <p class="hero-sub">Business students, learning to build with AI.</p>
+    </div>
+
+    <div class="session dark" aria-label="Ask IAI">
+      <div class="session-bar"><span>iai ~ session</span><span class="live">online</span></div>
+      <div class="log" id="log" aria-live="polite">
+        <div class="turn">
+          <p class="q">what is IAI?</p>
+          <p class="a" id="intro-a">AI is changing how analytics work gets done. IAI keeps Ivey MSc students current on the AI tools companies actually use, so we graduate ready to apply them and talk about them with confidence.</p>
+          <div class="a-cta" id="intro-cta">
+            <a class="btn btn-lime" href="#signup">Join the club <span class="arr" aria-hidden="true">&rarr;</span></a>
+            <a class="btn btn-line" href="https://www.instagram.com/iveyai.msc/" rel="noopener">Follow @iveyai.msc</a>
+          </div>
+        </div>
+      </div>
+      <form class="ask" id="ask" autocomplete="off">
+        <label class="sr-only" for="ask-in">Ask IAI a question</label>
+        <div class="ask-row"><span aria-hidden="true">&gt;</span><input id="ask-in" name="q" type="text" placeholder="ask anything…" maxlength="80"><button type="submit">Enter</button></div>
+        <div class="chips" aria-label="Suggested questions">
+          <button class="chip" type="button" data-q="what do you do?">what do you do?</button>
+          <button class="chip" type="button" data-q="how do I join?">how do I join?</button>
+          <button class="chip" type="button" data-q="can my company partner?">can my company partner?</button>
+        </div>
+      </form>
     </div>
   </div>
 </header>
@@ -196,63 +264,59 @@ footer a{display:inline-flex;align-items:center;min-height:44px}
 <main id="main">
 <section id="about">
   <div class="wrap">
-    <p class="eyebrow">What we do</p>
-    <h2>Build with AI. Learn from people who use it.</h2>
-    <p class="intro">Our goal for year one: a core community of MSc students who can explain what an AI solution does, where it falls short, and what it is worth to a business.</p>
-    <div class="grid">
-      <article class="card">
-        <div class="icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 17l6-6-6-6"/><path d="M12 19h8"/></svg></div>
-        <h3>Hackathons</h3>
-        <p>Team up and use AI tools to tackle a business problem together, then share what you built. Learn by building, not just watching.</p>
-      </article>
-      <article class="card">
-        <div class="icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8M12 17v4"/></svg></div>
-        <h3>AI tool workshops</h3>
-        <p>Hands-on, beginner-friendly sessions on new AI tools and how businesses apply them. Bring a laptop, leave with a skill.</p>
-      </article>
-      <article class="card">
-        <div class="icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.5 3.4-5.5 6.5-5.5s5.7 2 6.5 5.5"/><path d="M16 4.5a3.5 3.5 0 010 7M18.5 14.8c1.6.8 2.6 2.6 3 5.2"/></svg></div>
-        <h3>Industry perspectives</h3>
-        <p>Conversations with people working with AI about what it looks like on the job: what works, what doesn't, and time for your questions.</p>
-      </article>
-    </div>
+    <p class="cmd">ls what-we-do/</p>
+    <h2 data-stream>Build with AI. Learn from people who use it.</h2>
+    <p class="lead">Three kinds of things, built for MSc students whether you've written code before or not.</p>
+    <ul class="ls">
+      <li><span class="dir">hackathons/</span><h3>Hackathons</h3><p>Team up and use AI tools to tackle a business problem together, then share what you built. Learn by building, not just watching.</p></li>
+      <li><span class="dir">workshops/</span><h3>AI tool workshops</h3><p>Hands-on, beginner-friendly sessions on new AI tools and how businesses apply them. Bring a laptop, leave with a skill.</p></li>
+      <li><span class="dir">perspectives/</span><h3>Industry perspectives</h3><p>Conversations with people working with AI about what it looks like on the job: what works, what doesn't, and time for your questions.</p></li>
+    </ul>
+  </div>
+</section>
+
+<section class="goal" id="goal">
+  <div class="wrap">
+    <p class="cmd">cat goals/year-one.txt</p>
+    <figure style="margin:0">
+      <blockquote>A core community of MSc students who can explain what an AI solution <span class="mark">does</span>, where it <span class="mark">falls short</span>, and what it's <span class="mark">worth to a business</span>.</blockquote>
+      <figcaption>// our goal for year one</figcaption>
+    </figure>
   </div>
 </section>
 
 <section id="signup">
   <div class="wrap signup">
-    <div>
-      <p class="eyebrow">Membership · Free</p>
-      <h2>Join IAI</h2>
-      <p class="intro intro-tight">Sign up once and you're on the list. We'll email you when hackathon spots, workshops and speaker events open up. No group-chat hunting required.</p>
-      <ul class="perks">
+    <div class="signup-copy">
+      <p class="cmd">join --free</p>
+      <h2 data-stream>Join IAI</h2>
+      <p class="lead">Sign up once and you're on the list. We'll email you when hackathon spots, workshops and speaker events open up. No group-chat hunting required.</p>
+      <ul class="out">
         <li>Hear about every event first</li>
         <li>Hackathon and workshop registration links</li>
         <li>Ways to get involved with the club</li>
       </ul>
     </div>
-    <div class="card form-embed">
+    <div class="form-card">
       <iframe data-tally-src="https://tally.so/embed/YjRv8W?alignLeft=1&amp;hideTitle=1&amp;transparentBackground=1&amp;dynamicHeight=1" loading="lazy" width="100%" height="760" frameborder="0" marginheight="0" marginwidth="0" title="Join IAI"></iframe>
-      <p class="hint embed-fallback">Form not loading? <a href="https://tally.so/r/YjRv8W" rel="noopener">Open it in a new tab</a>.</p>
+      <p class="fallback">Form not loading? <a href="https://tally.so/r/YjRv8W" rel="noopener">Open it in a new tab</a>.</p>
     </div>
   </div>
 </section>
 
-<section id="partner" class="last">
+<section id="partner">
   <div class="wrap">
-    <div class="partner">
+    <div class="term dark">
       <div>
-        <p class="eyebrow">For companies &amp; alumni</p>
-        <h2>Partner with IAI</h2>
-        <p>Put your tools, problems and people in front of Ivey MSc students who are learning to apply AI in business.</p>
-        <div class="cta partner-cta">
-          <a class="btn btn-primary" href="https://www.instagram.com/iveyai.msc/" rel="noopener">Message us on Instagram</a>
-        </div>
+        <p class="cmd">partner --with iai</p>
+        <h2 data-stream>Partner with IAI</h2>
+        <p>Put your tools, problems and people in front of Ivey MSc students who are learning to apply AI in business. For companies and alumni.</p>
+        <a class="btn btn-lime" href="https://www.instagram.com/iveyai.msc/" rel="noopener">Message us on Instagram <span class="arr" aria-hidden="true">&rarr;</span></a>
       </div>
-      <ul>
-        <li>Sponsor a hackathon or provide the challenge</li>
-        <li>Run a workshop on your AI tool</li>
-        <li>Judge a hackathon or join our industry panel</li>
+      <ul class="flags">
+        <li><code>--challenge</code><span>Sponsor a hackathon or provide the challenge</span></li>
+        <li><code>--workshop</code><span>Run a workshop on your AI tool</span></li>
+        <li><code>--judge</code><span>Judge a hackathon or join our industry panel</span></li>
       </ul>
     </div>
   </div>
@@ -267,7 +331,97 @@ footer a{display:inline-flex;align-items:center;min-height:44px}
   </div>
 </footer>
 
-<script src="https://tally.so/widgets/embed.js" async onload="Tally.loadEmbeds()"></script>
+<script>
+(function(){
+  var calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var log = document.getElementById('log');
 
+  // split text into word tokens
+  function tokenize(el){
+    var words = el.textContent.trim().split(/\s+/);
+    el.textContent = '';
+    words.forEach(function(w,i){
+      var s = document.createElement('span'); s.className='tok'; s.textContent = w;
+      el.appendChild(s); if(i<words.length-1) el.appendChild(document.createTextNode(' '));
+    });
+    return el.querySelectorAll('.tok');
+  }
+  // stream tokens in, like a model answering
+  function stream(el, speed, done){
+    var toks = tokenize(el);
+    if(calm){ done && done(); return; }
+    el.classList.add('pre');
+    toks.forEach(function(t,i){ t.style.transitionDelay = (i*speed)+'ms'; });
+    requestAnimationFrame(function(){ requestAnimationFrame(function(){ el.classList.remove('pre'); }); });
+    setTimeout(function(){ done && done(); }, toks.length*speed + 300);
+  }
+
+  // hero: replay the first answer as a stream
+  var introA = document.getElementById('intro-a'), introCta = document.getElementById('intro-cta');
+  if(!calm){
+    introCta.style.opacity = 0; introCta.style.transition = 'opacity .4s';
+    stream(introA, 38, function(){ introCta.style.opacity = 1; });
+  }
+
+  // headings stream when they scroll in
+  var io = 'IntersectionObserver' in window ? new IntersectionObserver(function(es){
+    es.forEach(function(e){
+      if(!e.isIntersecting) return; io.unobserve(e.target);
+      if(e.target.id==='goal'){ e.target.classList.add('in'); return; }
+      e.target.classList.remove('pre');
+    });
+  },{threshold:.35}) : null;
+  document.querySelectorAll('[data-stream]').forEach(function(h){
+    var toks = tokenize(h);
+    if(calm || !io) return;
+    toks.forEach(function(t,i){ t.style.transitionDelay = (i*70)+'ms'; });
+    h.classList.add('pre'); io.observe(h);
+  });
+  var goal = document.getElementById('goal');
+  if(io && !calm) io.observe(goal); else goal.classList.add('in');
+
+  // the prompt
+  var answers = [
+    {k:/^(hi|hey|hello|yo|sup)\b/i, a:"Hey! I'm the IAI site. Try asking what we do, how to join, or how to partner with us.", link:null},
+    {k:/code|coding|program|technical|beginner|experience|background/i, a:"No coding needed. IAI is built for business students: workshops start from zero, and hackathon teams mix technical and non-technical people.", link:['#about','open what-we-do/']},
+    {k:/join|sign|member|free|cost|email|list/i, a:"Membership is free for Ivey MSc students. Sign up once and we'll email you when hackathon spots, workshops and speaker events open up.", link:['#signup','join --free']},
+    {k:/partner|sponsor|compan|alum|judge|firm|recruit/i, a:"Companies and alumni can bring a challenge, run a workshop on their AI tool, or judge. We'd love to hear from you.", link:['#partner','partner --with iai']},
+    {k:/insta|follow|social|contact|reach|dm/i, a:"Find us on Instagram at @iveyai.msc. That's the fastest way to reach the team.", link:['https://www.instagram.com/iveyai.msc/','open @iveyai.msc']},
+    {k:/what|about|event|hack|workshop|speak|learn|build|tool|do/i, a:"Three kinds of things, for now: hackathons where teams use AI on a real business problem, hands-on AI tool workshops, and conversations with people using AI at work. No coding background needed.", link:['#about','open what-we-do/']}
+  ];
+  function reply(q){
+    for(var i=0;i<answers.length;i++) if(answers[i].k.test(q)) return answers[i];
+    return {a:"I'm only a club website, not a full model. Try: what do you do · how do I join · can my company partner", link:null};
+  }
+  function ask(q){
+    q = q.trim(); if(!q) return;
+    var r = reply(q);
+    var turn = document.createElement('div'); turn.className='turn';
+    var qp = document.createElement('p'); qp.className='q'; qp.textContent=q;
+    var ap = document.createElement('p'); ap.className='a'; ap.textContent=r.a;
+    turn.appendChild(qp); turn.appendChild(ap); log.appendChild(turn);
+    log.scrollTop = log.scrollHeight;
+    stream(ap, 32, function(){
+      if(r.link){
+        var a = document.createElement('a'); a.className='a-link'; a.href=r.link[0];
+        a.innerHTML = '&rarr; '+r.link[1];
+        if(r.link[0].indexOf('http')===0){a.target='_blank';a.rel='noopener';}
+        turn.appendChild(a);
+      }
+      log.scrollTop = log.scrollHeight;
+    });
+  }
+  var form = document.getElementById('ask'), input = document.getElementById('ask-in');
+  form.addEventListener('submit', function(e){ e.preventDefault(); ask(input.value); input.value=''; });
+  document.querySelectorAll('.chip').forEach(function(c){ c.addEventListener('click', function(){ ask(c.getAttribute('data-q')); }); });
+
+  // idle: the placeholder cycles through suggestions
+  if(!calm){
+    var ph = ['what do you do?','how do I join?','do I need to code?','can my company partner?'], pi = 0;
+    setInterval(function(){ if(document.activeElement!==input){ pi=(pi+1)%ph.length; input.placeholder = ph[pi]; } }, 2600);
+  }
+})();
+</script>
+<script src="https://tally.so/widgets/embed.js" async onload="Tally.loadEmbeds()"></script>
 </body>
 </html>
