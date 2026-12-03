@@ -130,7 +130,10 @@ nav ul a:not(.nav-cta):hover::before,nav ul a:not(.nav-cta):focus-visible::befor
 .ask button[type=submit]:hover{background:#fff;transform:translateX(2px)}
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
 .chip{font-family:var(--mono);font-size:13px;font-weight:500;color:var(--on-dark-muted);background:transparent;border:1px solid rgba(255,255,255,.18);border-radius:999px;padding:0 12px;min-height:32px;cursor:pointer;transition:all .2s var(--ease)}
-.chip:hover{color:var(--text);background:var(--lime);border-color:var(--lime);transform:translateY(-1px)}
+@media (hover:hover){.chip:hover{color:var(--text);background:var(--lime);border-color:var(--lime);transform:translateY(-1px)}}
+.chip:active{color:var(--text);background:var(--lime);border-color:var(--lime)}
+.chip:focus{outline:none}
+.chip:focus-visible{outline:2px solid var(--lime);outline-offset:3px;border-radius:999px}
 
 /* what we do */
 section{padding:112px 0;border-bottom:1px solid var(--line)}
@@ -422,7 +425,7 @@ footer a{display:inline-flex;align-items:center;min-height:44px;text-underline-o
   }
   var form = document.getElementById('ask'), input = document.getElementById('ask-in');
   form.addEventListener('submit', function(e){ e.preventDefault(); ask(input.value); input.value=''; });
-  document.querySelectorAll('.chip').forEach(function(c){ c.addEventListener('click', function(){ ask(c.getAttribute('data-q')); }); });
+  document.querySelectorAll('.chip').forEach(function(c){ c.addEventListener('click', function(e){ ask(c.getAttribute('data-q')); if(e.detail>0) c.blur(); }); });
 
   // idle: the placeholder cycles through suggestions
   if(!calm){
